@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="944" viewBox="0 0 750 944" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#18354A" role="img" aria-labelledby="m4ssd-title m4ssd-desc">
+  <title id="m4ssd-title">提前选块，让 SSD 读取与模型计算重叠</title>
+  <desc id="m4ssd-desc">过程示意。第 n−2 层的中间表示用于提前选择第 n 层要读的历史块。模型继续执行两段 MoE 和一段注意力，同时从 SSD 读取选中的块到 HBM。第 n 层注意力等待数据全部齐备后使用。完整历史保存在 SSD，索引、热块和部分历史缓存留在 HBM。循环长 12 秒，不代表实际延迟；前两层没有提前索引。</desc>
+  <defs>
+    <marker id="m4ssd-arrow" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L14 8 L1 15" fill="none" stroke="#087F8C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="750" height="944" rx="28" fill="#F7FAFC"/>
+  <text x="40" y="64" font-size="42" font-weight="650">把读取藏进计算时间</text>
+  <text x="42" y="111" font-size="28" fill="#526C7D">提前预取 KV，也就是历史中间状态</text>
+
+  <rect x="30" y="140" width="690" height="154" rx="22" fill="#FFFFFF" stroke="#DCE7EC" stroke-width="2"/>
+  <rect x="30" y="140" width="690" height="154" rx="22" fill="none" stroke="#087F8C" stroke-width="4" opacity="0">
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.04;0.15;0.2;1" dur="12s" begin="0s" repeatCount="indefinite"/>
+  </rect>
+  <circle cx="64" cy="183" r="20" fill="#087F8C"/><text x="64" y="195" text-anchor="middle" font-size="32" fill="#FFFFFF">1</text>
+  <text x="101" y="195" font-size="35" font-weight="650">提前两层，选出历史块</text>
+  <rect x="55" y="217" width="284" height="56" rx="14" fill="#E8F4F5"/>
+  <text x="197" y="255" text-anchor="middle" font-size="32" font-weight="500">第 n−2 层表示</text>
+  <path d="M354 245 H393" fill="none" stroke="#087F8C" stroke-width="3" marker-end="url(#m4ssd-arrow)"/>
+  <rect x="413" y="217" width="280" height="56" rx="14" fill="#E8F4F5"/>
+  <text x="553" y="255" text-anchor="middle" font-size="32" font-weight="500">索引选块</text>
+  <circle cx="368" cy="245" r="7" fill="#087F8C" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.055;0.06;0.125;0.13;1" dur="12s" begin="0s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="-14 0;-14 0;28 0;28 0;-14 0" keyTimes="0;0.06;0.125;0.16;1" dur="12s" begin="0s" repeatCount="indefinite"/>
+  </circle>
+
+  <rect x="30" y="314" width="690" height="319" rx="22" fill="#FFFFFF" stroke="#DCE7EC" stroke-width="2"/>
+  <circle cx="64" cy="356" r="20" fill="#087F8C"/><text x="64" y="368" text-anchor="middle" font-size="32" fill="#FFFFFF">2</text>
+  <text x="101" y="368" font-size="35" font-weight="650">模型继续算，SSD 同时读</text>
+  <text x="54" y="433" font-size="32" font-weight="500">计算</text>
+  <path d="M286 422 H313 M474 422 H501" fill="none" stroke="#B2814C" stroke-width="3"/>
+  <rect x="152" y="391" width="135" height="66" rx="14" fill="#FAF0E3"/>
+  <rect x="339" y="391" width="135" height="66" rx="14" fill="#FAF0E3"/>
+  <rect x="526" y="391" width="167" height="66" rx="14" fill="#FAF0E3"/>
+  <rect id="m4ssd-compute-a" x="152" y="391" width="135" height="66" rx="14" fill="none" stroke="#E29242" stroke-width="5" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.16;0.19;0.29;0.32;1" dur="12s" begin="0s" repeatCount="indefinite"/>
+  </rect>
+  <rect id="m4ssd-compute-b" x="339" y="391" width="135" height="66" rx="14" fill="none" stroke="#E29242" stroke-width="5" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.29;0.32;0.42;0.45;1" dur="12s" begin="0s" repeatCount="indefinite"/>
+  </rect>
+  <rect id="m4ssd-compute-c" x="526" y="391" width="167" height="66" rx="14" fill="none" stroke="#E29242" stroke-width="5" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.42;0.45;0.57;0.6;1" dur="12s" begin="0s" repeatCount="indefinite"/>
+  </rect>
+  <text x="219" y="435" text-anchor="middle" font-size="32" font-weight="500">MoE</text>
+  <text x="406" y="435" text-anchor="middle" font-size="32" font-weight="500">注意力</text>
+  <text x="609" y="435" text-anchor="middle" font-size="32" font-weight="500">MoE</text>
+
+  <text x="54" y="542" font-size="32" font-weight="500">读取</text>
+  <rect x="152" y="498" width="135" height="72" rx="14" fill="#E8F4F5" stroke="#087F8C" stroke-width="2"/>
+  <text x="219" y="546" text-anchor="middle" font-size="32" font-weight="500">SSD</text>
+  <path d="M307 534 H504" fill="none" stroke="#087F8C" stroke-width="3" marker-end="url(#m4ssd-arrow)"/>
+  <rect x="526" y="498" width="167" height="72" rx="14" fill="#E8F4F5" stroke="#087F8C" stroke-width="2"/>
+  <text x="609" y="546" text-anchor="middle" font-size="32" font-weight="500">HBM</text>
+  <g transform="translate(322 534)">
+    <g id="m4ssd-packet" opacity="0">
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;169 0;169 0;0 0" keyTimes="0;0.19;0.55;0.61;1" dur="12s" begin="0s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.18;0.19;0.55;0.58;1" dur="12s" begin="0s" repeatCount="indefinite"/>
+      <rect x="-13" y="-12" width="26" height="24" rx="5" fill="#087F8C" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+  </g>
+  <rect id="m4ssd-hbm-ready" x="526" y="498" width="167" height="72" rx="14" fill="none" stroke="#087F8C" stroke-width="5" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.55;0.58;0.86;0.94;1" dur="12s" begin="0s" repeatCount="indefinite"/>
+  </rect>
+  <text x="412" y="612" text-anchor="middle" font-size="32" font-weight="500" fill="#087F8C">只搬选中的 KV 块</text>
+
+  <rect x="30" y="653" width="690" height="145" rx="22" fill="#FFFFFF" stroke="#DCE7EC" stroke-width="2"/>
+  <rect id="m4ssd-consume" x="30" y="653" width="690" height="145" rx="22" fill="none" stroke="#087F8C" stroke-width="4" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6;0.65;0.86;0.94;1" dur="12s" begin="0s" repeatCount="indefinite"/>
+  </rect>
+  <circle cx="64" cy="695" r="20" fill="#087F8C"/><text x="64" y="707" text-anchor="middle" font-size="32" fill="#FFFFFF">3</text>
+  <text x="101" y="707" font-size="35" font-weight="650">第 n 层：数据齐备才用</text>
+  <rect x="65" y="730" width="260" height="48" rx="12" fill="#E8F4F5"/>
+  <text x="195" y="764" text-anchor="middle" font-size="32" font-weight="500">所需块均就绪</text>
+  <path d="M346 754 H385" fill="none" stroke="#087F8C" stroke-width="3" marker-end="url(#m4ssd-arrow)"/>
+  <rect x="405" y="730" width="278" height="48" rx="12" fill="#E8F4F5"/>
+  <text x="544" y="764" text-anchor="middle" font-size="32" font-weight="500">执行注意力</text>
+
+  <text x="44" y="844" font-size="32" font-weight="500">SSD 留完整 KV 历史</text>
+  <text x="44" y="887" font-size="32" font-weight="500">HBM 留索引、热块与缓存</text>
+  <text x="44" y="927" font-size="28" fill="#526C7D">过程示意 · 读取迟到时仍需等待</text>
+</svg>
