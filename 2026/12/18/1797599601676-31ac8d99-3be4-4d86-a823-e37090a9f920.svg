@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="482" height="190" viewBox="0 0 482 190">
+<rect width="100%" height="100%" fill="white" rx="3"/>
+<g stroke="#151515" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<g transform="translate(112,29) rotate(122.093)">
+<path d="M0 0H53.6419m32 0H139.284" />
+<rect x="53.6419413859206" y="-6" width="32" height="12"/>
+</g>
+<g transform="translate(38,147) rotate(0)">
+<path d="M0 0H58m32 0H148" />
+<rect x="58.0" y="-6" width="32" height="12"/>
+</g>
+<g transform="translate(186,147) rotate(-122.093)">
+<path d="M0 0H53.6419m32 0H139.284" />
+<rect x="53.6419413859206" y="-6" width="32" height="12"/>
+</g>
+<circle cx="112" cy="29" r="3.4" fill="white"/>
+<circle cx="38" cy="147" r="3.4" fill="white"/>
+<circle cx="186" cy="147" r="3.4" fill="white"/>
+<text x="112" y="18" font-size="18" stroke="none" fill="#151515" font-style="italic" font-family="Times New Roman, STIX Two Text, serif" text-anchor="middle">A</text>
+<text x="27" y="166" font-size="18" stroke="none" fill="#151515" font-style="italic" font-family="Times New Roman, STIX Two Text, serif" text-anchor="middle">B</text>
+<text x="196" y="166" font-size="18" stroke="none" fill="#151515" font-style="italic" font-family="Times New Roman, STIX Two Text, serif" text-anchor="middle">C</text>
+<text x="42" y="83" font-size="18" stroke="none" fill="#151515" font-style="italic" font-family="Times New Roman, STIX Two Text, serif" text-anchor="middle">Z<tspan dy="4.5" font-size="13.32">AB</tspan><tspan dy="-4.5">&#8203;</tspan></text>
+<text x="178" y="83" font-size="18" stroke="none" fill="#151515" font-style="italic" font-family="Times New Roman, STIX Two Text, serif" text-anchor="middle">Z<tspan dy="4.5" font-size="13.32">CA</tspan><tspan dy="-4.5">&#8203;</tspan></text>
+<text x="112" y="174" font-size="18" stroke="none" fill="#151515" font-style="italic" font-family="Times New Roman, STIX Two Text, serif" text-anchor="middle">Z<tspan dy="4.5" font-size="13.32">BC</tspan><tspan dy="-4.5">&#8203;</tspan></text>
+<g transform="translate(376,99) rotate(-90)">
+<path d="M0 0H26.5m32 0H85" />
+<rect x="26.5" y="-6" width="32" height="12"/>
+</g>
+<circle cx="376" cy="14" r="3.4" fill="white"/>
+<g transform="translate(376,99) rotate(140.906)">
+<path d="M0 0H35.5388m32 0H103.078" />
+<rect x="35.53882032022076" y="-6" width="32" height="12"/>
+</g>
+<circle cx="296" cy="164" r="3.4" fill="white"/>
+<g transform="translate(376,99) rotate(39.0939)">
+<path d="M0 0H35.5388m32 0H103.078" />
+<rect x="35.53882032022076" y="-6" width="32" height="12"/>
+</g>
+<circle cx="456" cy="164" r="3.4" fill="white"/>
+<text x="392" y="17" font-size="18" stroke="none" fill="#151515" font-style="italic" font-family="Times New Roman, STIX Two Text, serif" text-anchor="middle">A</text>
+<text x="281" y="177" font-size="18" stroke="none" fill="#151515" font-style="italic" font-family="Times New Roman, STIX Two Text, serif" text-anchor="middle">B</text>
+<text x="470" y="177" font-size="18" stroke="none" fill="#151515" font-style="italic" font-family="Times New Roman, STIX Two Text, serif" text-anchor="middle">C</text>
+<circle cx="376" cy="99" r="2" fill="#151515"/>
+<text x="404" y="61" font-size="18" stroke="none" fill="#151515" font-style="italic" font-family="Times New Roman, STIX Two Text, serif" text-anchor="middle">Z<tspan dy="4.5" font-size="13.32">A</tspan><tspan dy="-4.5">&#8203;</tspan></text>
+<text x="347" y="157" font-size="18" stroke="none" fill="#151515" font-style="italic" font-family="Times New Roman, STIX Two Text, serif" text-anchor="middle">Z<tspan dy="4.5" font-size="13.32">B</tspan><tspan dy="-4.5">&#8203;</tspan></text>
+<text x="452" y="126" font-size="18" stroke="none" fill="#151515" font-style="italic" font-family="Times New Roman, STIX Two Text, serif" text-anchor="middle">Z<tspan dy="4.5" font-size="13.32">C</tspan><tspan dy="-4.5">&#8203;</tspan></text>
+</g>
+</svg>
